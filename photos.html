@@ -11,24 +11,25 @@ permalink: /photos/
     {% assign widths = '480,800,1200' | split: ',' %}
     {% for photo in site.data.photos %}
       {% assign original = photo.image | prepend: photo_base_url %}
-      {% assign preview = original %}
-      {% if site.photo_preview_url %}
-        {% capture srcset -%}
-          {% for width in widths -%}
-            {{ site.photo_preview_url }}/{{ width }}/{{ photo.image }} {{ width }}w{% unless forloop.last %}, {% endunless %}
-          {%- endfor %}
-        {%- endcapture %}
-        {% assign preview = site.photo_preview_url | append: '/800/' | append: photo.image %}
-      {% endif %}
+      {% assign display_file = photo.image | replace: '.jpg', '.webp' %}
+      {% assign preview = display_file | prepend: '/assets/photos/480/' %}
       <figure>
         <a href="{{ original | escape }}">
-          <img src="{{ preview | escape }}"
-            {% if site.photo_preview_url %}srcset="{{ srcset | strip | escape }}" sizes="(max-width: 550px) calc(100vw - 30px), 360px"{% endif %}
+          <img src="{{ preview | relative_url | escape }}"
             width="{{ photo.width }}" height="{{ photo.height }}"
             alt="{{ photo.alt | escape }}"
             {% unless forloop.first %}loading="lazy"{% endunless %}
             decoding="async">
         </a>
+        <figcaption>
+          <ul class="photo-sizes">
+            {% for width in widths %}
+              {% assign display_path = '/assets/photos/' | append: width | append: '/' | append: display_file %}
+              <li><a href="{{ display_path | relative_url | escape }}" aria-label="{{ width }} pixels wide: {{ photo.alt | escape }}">{{ width }} px</a></li>
+            {% endfor %}
+            <li><a href="{{ original | escape }}" aria-label="Full size: {{ photo.alt | escape }}">Full size</a></li>
+          </ul>
+        </figcaption>
       </figure>
     {% endfor %}
   </div>

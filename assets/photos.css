@@ -8,7 +8,7 @@
   margin: 0;
 }
 
-.photo-gallery a,
+.photo-gallery figure > a,
 .photo-gallery img {
   display: block;
 }
@@ -16,6 +16,22 @@
 .photo-gallery img {
   width: 100%;
   height: auto;
+}
+
+.photo-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+  margin: 0.375rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.photo-sizes a {
+  display: inline-block;
+  padding-block: 0.35rem;
+  text-decoration: underline;
 }
 
 @media (max-width: 550px) {
