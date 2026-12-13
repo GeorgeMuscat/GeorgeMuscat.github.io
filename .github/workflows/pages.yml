@@ -33,7 +33,19 @@ jobs:
           hugo-version: '0.155.0'
           extended: true
       - uses: actions/configure-pages@v5
-      - run: bash scripts/build-site.sh
+      - name: Build combined site
+        shell: bash
+        run: |
+          log="$RUNNER_TEMP/site-build.log"
+          if bash scripts/build-site.sh 2>&1 | tee "$log"; then
+            exit 0
+          fi
+          message=$(tail -n 24 "$log")
+          message=${message//%/%25}
+          message=${message//$'\r'/%0D}
+          message=${message//$'\n'/%0A}
+          printf '::error title=Combined site build failed::%s\n' "$message"
+          exit 1
       - uses: actions/upload-pages-artifact@v4
         with:
           path: _site
