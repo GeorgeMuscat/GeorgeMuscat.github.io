@@ -10,4 +10,4 @@ permalink: /edu
 
 # Tutoring
 
--   [COMP6443]({{ '/comp6443/' | relative_url }}) - Web Application Security and Testing
+-   [COMP6443]({{ '/6443/' | relative_url }}) - Web Application Security and Testing

@@ -1,7 +1,7 @@
 ---
 layout: page
 title: COMP6443
-permalink: /comp6443/
+permalink: /6443/
 ---
 
 ## Lectures
