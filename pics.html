@@ -8,14 +8,15 @@ permalink: /pics/
   <link rel="stylesheet" href="{{ '/assets/photos.css' | relative_url }}">
   <div class="photo-gallery">
     {% assign photo_base_url = site.photo_base_url | append: '/' %}
+    {% assign sizes_base_url = photo_base_url | append: 'sizes/' %}
     {% assign widths = '480,800,1200' | split: ',' %}
     {% for photo in site.data.photos %}
       {% assign original = photo.image | prepend: photo_base_url %}
       {% assign display_file = photo.image | replace: '.jpg', '.webp' %}
-      {% assign preview = display_file | prepend: '/assets/photos/480/' %}
+      {% assign preview = sizes_base_url | append: '480/' | append: display_file %}
       <figure>
         <a href="{{ original | escape }}">
-          <img src="{{ preview | relative_url | escape }}"
+          <img src="{{ preview | escape }}"
             width="{{ photo.width }}" height="{{ photo.height }}"
             alt="{{ photo.alt | escape }}"
             {% unless forloop.first %}loading="lazy"{% endunless %}
@@ -24,8 +25,8 @@ permalink: /pics/
         <figcaption>
           <ul class="photo-sizes">
             {% for width in widths %}
-              {% assign display_path = '/assets/photos/' | append: width | append: '/' | append: display_file %}
-              <li><a href="{{ display_path | relative_url | escape }}" aria-label="{{ width }} pixels wide: {{ photo.alt | escape }}">{{ width }} px</a></li>
+              {% assign display_url = sizes_base_url | append: width | append: '/' | append: display_file %}
+              <li><a href="{{ display_url | escape }}" aria-label="{{ width }} pixels wide: {{ photo.alt | escape }}">{{ width }} px</a></li>
             {% endfor %}
             <li><a href="{{ original | escape }}" aria-label="Full size: {{ photo.alt | escape }}">Full size</a></li>
           </ul>
