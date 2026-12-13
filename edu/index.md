@@ -1,7 +1,7 @@
 ---
 layout: page
 title: 'edu'
-permalink: /edu
+permalink: /edu/
 ---
 
 # University of New South Wales
@@ -10,4 +10,4 @@ permalink: /edu
 
 # Tutoring
 
--   [COMP6443]({{ '/6443/' | relative_url }}) - Web Application Security and Testing
+-   [COMP6443]({{ '/edu/6443/' | relative_url }}) - Web Application Security and Testing

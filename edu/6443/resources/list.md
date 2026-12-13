@@ -1,7 +1,7 @@
 ---
 layout: page
 title: list
-permalink: /6443/resources/list/
+permalink: /edu/6443/resources/list/
 ---
 {% raw %}
 

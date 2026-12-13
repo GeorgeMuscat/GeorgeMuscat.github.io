@@ -1,7 +1,7 @@
 ---
 layout: page
 title: tools
-permalink: /6443/resources/tools/
+permalink: /edu/6443/resources/tools/
 ---
 
 ## Learning
