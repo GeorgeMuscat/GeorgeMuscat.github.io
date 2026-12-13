@@ -1,0 +1,57 @@
+# Image keys are relative to photo_base_url. Width and height describe the original JPEG.
+- image: crimson-vert.jpg
+  width: 3888
+  height: 5184
+  alt: Crimson rosella perched on a curving branch among green needles
+- image: keet-nibble.jpg
+  width: 5184
+  height: 3888
+  alt: Rainbow lorikeet beside the trunk of a flowering tree
+- image: keet-peek.jpg
+  width: 5184
+  height: 3888
+  alt: Rainbow lorikeet partly hidden among leaves and yellow flowers
+- image: kookie-close.jpg
+  width: 5184
+  height: 3888
+  alt: Close-up of a kookaburra looking left against a dark green backdrop
+- image: kookie-full.jpg
+  width: 5184
+  height: 3888
+  alt: Kookaburra perched on a pale rail
+- image: kookie-tree-close.jpg
+  width: 5184
+  height: 3888
+  alt: Kookaburra looking back over its shoulder from a branch
+- image: kookie-tree.jpg
+  width: 5184
+  height: 3888
+  alt: Kookaburra perched on a horizontal branch surrounded by leaves
+- image: lizard-close.jpg
+  width: 5184
+  height: 3888
+  alt: Close-up of a brown lizard with its head raised
+- image: lizard-full.jpg
+  width: 5184
+  height: 3888
+  alt: Brown lizard on leaf litter with its long tail curled back
+- image: lizard-wide.jpg
+  width: 5184
+  height: 3888
+  alt: Brown lizard resting on a patch of open ground
+- image: lorikeet.jpg
+  width: 2000
+  height: 2000
+  alt: Rainbow lorikeet framed by sunlit leaves
+- image: minor.jpg
+  width: 5184
+  height: 3888
+  alt: Grey bird with a yellow bill looking down from a branch
+- image: minor2.jpg
+  width: 5184
+  height: 3888
+  alt: Grey bird with a yellow eye patch perched among slender branches
+- image: noisy.jpg
+  width: 5184
+  height: 3888
+  alt: Grey bird peering through a tangle of backlit branches

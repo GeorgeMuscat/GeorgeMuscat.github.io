@@ -1,0 +1,25 @@
+.photo-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.photo-gallery figure {
+  margin: 0;
+}
+
+.photo-gallery a,
+.photo-gallery img {
+  display: block;
+}
+
+.photo-gallery img {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 550px) {
+  .photo-gallery {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,37 @@
+---
+layout: page
+title: Photos
+permalink: /photos/
+---
+
+{% if site.data.photos.size > 0 %}
+  <link rel="stylesheet" href="{{ '/assets/photos.css' | relative_url }}">
+  <div class="photo-gallery">
+    {% assign photo_base_url = site.photo_base_url | append: '/' %}
+    {% assign widths = '480,800,1200' | split: ',' %}
+    {% for photo in site.data.photos %}
+      {% assign original = photo.image | prepend: photo_base_url %}
+      {% assign preview = original %}
+      {% if site.photo_preview_url %}
+        {% capture srcset -%}
+          {% for width in widths -%}
+            {{ site.photo_preview_url }}/{{ width }}/{{ photo.image }} {{ width }}w{% unless forloop.last %}, {% endunless %}
+          {%- endfor %}
+        {%- endcapture %}
+        {% assign preview = site.photo_preview_url | append: '/800/' | append: photo.image %}
+      {% endif %}
+      <figure>
+        <a href="{{ original | escape }}">
+          <img src="{{ preview | escape }}"
+            {% if site.photo_preview_url %}srcset="{{ srcset | strip | escape }}" sizes="(max-width: 550px) calc(100vw - 30px), 360px"{% endif %}
+            width="{{ photo.width }}" height="{{ photo.height }}"
+            alt="{{ photo.alt | escape }}"
+            {% unless forloop.first %}loading="lazy"{% endunless %}
+            decoding="async">
+        </a>
+      </figure>
+    {% endfor %}
+  </div>
+{% else %}
+  <p>No photos have been published yet.</p>
+{% endif %}
